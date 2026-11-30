@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet bedtime puzzle on a moonlit dial.">
+  <title>Lullock</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body { background: #121323; color: #d9ccdd; font-family: Georgia, serif; }
+    main { position: relative; width: 100%; height: 100%; isolation: isolate; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .opening, .closing, .steer {
+      position: absolute; text-align: center; width: 100%; pointer-events: none;
+      left: 0; padding-inline: 1rem;
+    }
+    .opening { top: 6.5%; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 7.7vh, 4.7rem); font-weight: 400; letter-spacing: .085em; }
+    .opening p { margin: .55rem 0 0; font-size: clamp(.9rem, 2.3vh, 1.125rem); letter-spacing: .035em; }
+    .steer { margin: 0; bottom: 6%; font: .8rem system-ui, sans-serif; letter-spacing: .16em; }
+    .closing { top: 73%; transform: translateY(-50%); }
+    .closing p { margin: 0; font-size: clamp(1.55rem, 4.2vh, 2.25rem); letter-spacing: .08em; }
+    button { border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    button:focus-visible { outline: 1px solid #a798b1; outline-offset: 3px; }
+    #again { pointer-events: auto; margin-top: 1rem; padding: .65rem 1rem; letter-spacing: .11em; }
+    #sound { position: absolute; bottom: 3.5%; right: 3%; width: 44px; height: 44px; border-radius: 50%; }
+    #sound svg { width: 24px; height: 24px; }
+    #sound .slash { opacity: 0; }
+    #sound[aria-pressed="true"] .slash { opacity: 1; }
+    [hidden] { display: none; }
+    @media (max-height: 400px) {
+      .opening { top: 2%; }
+      .steer { bottom: 2%; }
+      h1 { font-size: 1.9rem; }
+    }
+  </style>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <main aria-label="Lullock moon dial">
+    <canvas aria-label="Moon dial. Use left or right arrow keys, or drag in a circle, to match each light to its hollow."></canvas>
+    <header class="opening">
+      <h1>Lullock</h1>
+      <p>Turn the ring slowly. Bring each light home.</p>
+    </header>
+    <p class="steer">← &nbsp; → &nbsp; or drag</p>
+    <div class="closing">
+      <p id="cue" hidden></p>
+      <button id="again" type="button" hidden>begin again</button>
+    </div>
+    <button id="sound" type="button" aria-label="Mute sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M15.5 3.5a8.7 8.7 0 1 0 5 12 7.7 7.7 0 0 1-5-12Z"/>
+        <path class="slash" d="M4 20 20 4"/>
+      </svg>
+    </button>
+  </main>
+</body>
+</html>
